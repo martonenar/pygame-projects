@@ -16,6 +16,7 @@ apple_x, apple_y = 500, 100
 part_y = 30
 running2 = False
 running3 = False
+record = "right"
 
 coord_list = [(snake_x, snake_y), (snake_x, snake_y - part_y), (snake_x, snake_y - part_y * 2)]
 
@@ -25,17 +26,37 @@ while running:
             running = False
     keys = pygame.key.get_pressed()
     if keys[pygame.K_w]:
-        x_change = 0
-        y_change = -15
+        if record == "backward":
+            x_change = 0
+            y_change = 15
+        else:
+            x_change = 0
+            y_change = -15
+            record = "forward"
     elif keys[pygame.K_s]:
-        x_change = 0
-        y_change = 15
+        if record == "forward":
+            x_change = 0
+            y_change = -15
+        else:
+            record = "backward"
+            x_change = 0
+            y_change = 15
     elif keys[pygame.K_a]:
-        x_change = -15
-        y_change = 0
+        if record == "right":
+            x_change = 15
+            y_change = 0
+        else:
+            record = "left"
+            x_change = -15
+            y_change = 0
     elif keys[pygame.K_d]:
-        x_change = 15
-        y_change = 0
+        if record == "left":
+            x_change = -15
+            y_change = 0
+        else:
+            record = "right"
+            x_change = 15
+            y_change = 0
 
     current_head_x, current_head_y = coord_list[0]
     new_head_x = current_head_x + x_change
